@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "budget-app",
+    "name": "Gastos",
     "slug": "budget-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,10 +10,11 @@
     "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#007AFF"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.arvinrhen.budgetapp"
     },
     "android": {
       "adaptiveIcon": {
@@ -22,7 +23,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.arvinrhen.budgetapp"
     },
     "web": {
       "bundler": "metro",

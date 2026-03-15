@@ -1,71 +1,40 @@
 import React from 'react';
-import { SymbolView } from 'expo-symbols';
-import { Link, Tabs } from 'expo-router';
-import { Platform, Pressable } from 'react-native';
-
-import Colors from '@/constants/Colors';
-import { useColorScheme } from '@/components/useColorScheme';
-import { useClientOnlyValue } from '@/components/useClientOnlyValue';
+import { Platform } from 'react-native';
+import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { useColors } from '@/utils/colors';
+import { useTheme } from '@/contexts/ThemeContext';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+  const colors = useColors();
+  const { isDark } = useTheme();
+  const isAndroid = Platform.OS === 'android';
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme].tint,
-        // Disable the static render of the header on web
-        // to prevent a hydration error in React Navigation v6.
-        headerShown: useClientOnlyValue(false, true),
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Tab One',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/modal" asChild>
-              <Pressable style={{ marginRight: 15 }}>
-                {({ pressed }) => (
-                  <SymbolView
-                    name={{ ios: 'info.circle', android: 'info', web: 'info' }}
-                    size={25}
-                    tintColor={Colors[colorScheme].text}
-                    style={{ opacity: pressed ? 0.5 : 1 }}
-                  />
-                )}
-              </Pressable>
-            </Link>
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="two"
-        options={{
-          title: 'Tab Two',
-          tabBarIcon: ({ color }) => (
-            <SymbolView
-              name={{
-                ios: 'chevron.left.forwardslash.chevron.right',
-                android: 'code',
-                web: 'code',
-              }}
-              tintColor={color}
-              size={28}
-            />
-          ),
-        }}
-      />
-    </Tabs>
+    <NativeTabs
+      blurEffect={!isAndroid ? 'systemDefault' : undefined}
+      minimizeBehavior={!isAndroid ? 'onScrollDown' : undefined}
+      backgroundColor={isAndroid ? colors.card : undefined}
+      iconColor={isAndroid ? {
+        default: isDark ? '#8E8E93' : '#8E8E93',
+        selected: '#007AFF',
+      } : undefined}
+      labelStyle={isAndroid ? {
+        default: { color: isDark ? '#8E8E93' : '#8E8E93' },
+        selected: { color: '#007AFF' },
+      } : undefined}
+      indicatorColor={isAndroid ? (isDark ? '#2C2C2E' : '#E5E5EA') : undefined}
+    >
+      <NativeTabs.Trigger name="index">
+        <NativeTabs.Trigger.Icon sf="house.fill" md="home" />
+        <NativeTabs.Trigger.Label>Dashboard</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="add">
+        <NativeTabs.Trigger.Icon sf="plus.circle.fill" md="add_circle" />
+        <NativeTabs.Trigger.Label>Add Expense</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="budget">
+        <NativeTabs.Trigger.Icon sf="target" md="track_changes" />
+        <NativeTabs.Trigger.Label>Budget Goals</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
