@@ -54,9 +54,10 @@ Built for the **Codefest at STI College Carmona** to inspire fellow STIers to bu
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18+)
-- [Expo CLI](https://docs.expo.dev/get-started/installation/)
-- iOS Simulator (Xcode) or Android Emulator (Android Studio)
+- [Node.js](https://nodejs.org/) (v22+)
+- [Expo CLI](https://docs.expo.dev/get-started/installation/) (`npm install -g expo-cli`)
+- iOS Simulator (Xcode 16+) or Android Emulator (Android Studio)
+- Expo SDK 55 compatible environment
 
 ### Installation
 
